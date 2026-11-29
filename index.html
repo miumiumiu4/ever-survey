@@ -95,7 +95,7 @@
         <div class="opts" data-name="next_course" data-type="radio" data-opts="ぜひ受けたい|内容次第で受けたい|今はいらない"></div></div>
 
       <div class="q"><span class="t">ありがとうグループへの加盟について、話を聞いてみたいですか</span>
-        <div class="hint">無理におすすめすることはありません。今のお気持ちを教えてください。</div>
+        <div class="hint">しつこくおすすめすることはありません。今のお気持ちを教えてください。</div>
         <div class="opts" data-name="franchise" data-type="radio" data-opts="話を聞いてみたい|少し興味がある|今はいい|もう聞いた"></div></div>
 
       <div class="q"><span class="t">この講座を、独立を考えている知り合いにすすめたいですか</span>
@@ -127,6 +127,7 @@
   </div>
 </main>
 <script src="config.js"></script>
+<script src="send.js"></script>
 <script>
 document.querySelectorAll('.opts').forEach(el => {
   const name = el.dataset.name, type = el.dataset.type;
@@ -149,11 +150,11 @@ document.getElementById('f').addEventListener('submit', async ev => {
   ['worry','next_learn'].forEach(k => p.set(k, fd.getAll(k).join('、')));
   btn.disabled = true; btn.textContent = '送信しています…'; err.hidden = true;
   try {
-    await fetch(window.RECEIVER_URL, { method: 'POST', mode: 'no-cors', body: p });
+    await window.sendToReceiver(window.RECEIVER_URL, p);
     f.hidden = true; document.getElementById('done').hidden = false; window.scrollTo(0, 0);
   } catch (e) {
     btn.disabled = false; btn.textContent = '送信する';
-    err.textContent = '送信できませんでした。通信の状態を確かめて、もう一度お試しください。'; err.hidden = false;
+    err.textContent = '送信できませんでした。お手数ですが、通信の状態を確かめて、もう一度送ってください。'; err.hidden = false;
   }
 });
 </script>
